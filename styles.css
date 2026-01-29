@@ -1,0 +1,783 @@
+/* ============================================
+   BOSCOTRECASE ECO-GLASS - GREEN GLASSMORPHISM
+   Direttiva Stile: ui_style_guide.md
+   ============================================ */
+
+/* ============================================
+   STEP 1: VARIABILI CSS
+   ============================================ */
+:root {
+  /* Colori Primari */
+  --primary-green: #00C897;
+  --primary-green-dark: #00A67A;
+  --secondary-blue: #00B4D8;
+
+  /* Sfondo Gradiente */
+  --bg-gradient-start: #E0F7FA;
+  --bg-gradient-end: #B2DFDB;
+  --bg-gradient: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+
+  /* Superfici Glass */
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-bg-strong: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  --glass-blur: blur(12px);
+
+  /* Testo */
+  --text-primary: #1A3C34;
+  --text-secondary: #4A655F;
+  --text-on-primary: #FFFFFF;
+
+  /* Colori Rifiuti */
+  --color-umido: #10b981;
+  --color-plastica: #f59e0b;
+  --color-carta: #3b82f6;
+  --color-vetro: #06b6d4;
+  --color-secco: #6b7280;
+  --color-pannolini: #ec4899;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Font */
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Safe areas (mobile) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================
+   STEP 1: RESET CSS
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ============================================
+   STEP 2: APP CONTAINER
+   ============================================ */
+.app {
+  min-height: 100vh;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  padding-top: calc(var(--space-md) + var(--safe-top));
+  padding-bottom: calc(var(--space-xl) + var(--safe-bottom));
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   STEP 2: SFERE DECORATIVE FLUTTUANTI
+   ============================================ */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Sfera grande in alto a destra */
+body::before {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at 30% 30%,
+      rgba(0, 200, 151, 0.6),
+      rgba(0, 200, 151, 0.3) 50%,
+      rgba(0, 180, 216, 0.2));
+  top: -80px;
+  right: -80px;
+  filter: blur(2px);
+  animation: floatSphere 15s ease-in-out infinite;
+}
+
+/* Sfera piccola in basso a sinistra */
+body::after {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%,
+      rgba(0, 180, 216, 0.5),
+      rgba(0, 200, 151, 0.3) 60%,
+      transparent);
+  bottom: 10%;
+  left: -60px;
+  filter: blur(1px);
+  animation: floatSphere 12s ease-in-out infinite reverse;
+}
+
+@keyframes floatSphere {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(10px, -20px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-5px, 10px) scale(0.95);
+  }
+}
+
+/* ============================================
+   STEP 2: CLASSE GLASS RIUTILIZZABILE
+   ============================================ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+}
+
+.glass--strong {
+  background: var(--glass-bg-strong);
+}
+
+/* ============================================
+   STEP 3: HEADER
+   ============================================ */
+.header {
+  text-align: center;
+  padding: var(--space-lg) 0;
+  margin-bottom: var(--space-lg);
+}
+
+.header__title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.header__subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.header__weather {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+/* ============================================
+   STEP 3: TODAY WIDGET (Hero Card)
+   ============================================ */
+.widget {
+  margin-bottom: var(--space-lg);
+}
+
+.widget__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-sm);
+}
+
+.today-card {
+  padding: var(--space-lg);
+}
+
+.today-card__date {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.today-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.today-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 4px solid var(--item-color, var(--primary-green));
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.today-item:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.today-item__icon {
+  font-size: 1.8rem;
+  color: var(--item-color, var(--primary-green));
+}
+
+.today-item__info {
+  flex: 1;
+}
+
+.today-item__type {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.today-item__status {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.today-item__timer {
+  text-align: right;
+}
+
+.today-item__time {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+.today-item__time-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.today-rest {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.today-rest__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.today-rest__text {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.today-card__quote {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ============================================
+   STEP 4: SEARCH WIDGET
+   ============================================ */
+.search-widget {
+  margin-bottom: var(--space-lg);
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.search-field__icon {
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+.search-field__input {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.search-field__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.search-results {
+  margin-top: var(--space-sm);
+  padding: var(--space-md);
+  display: none;
+}
+
+.search-results--visible {
+  display: block;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.search-result:last-child {
+  border-bottom: none;
+}
+
+.search-result__icon {
+  font-size: 1.5rem;
+}
+
+.search-result__content {
+  flex: 1;
+}
+
+.search-result__name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.search-result__category {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.search-result__note {
+  font-size: 0.75rem;
+  color: var(--primary-green);
+  font-style: italic;
+}
+
+.search-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: var(--space-md);
+}
+
+mark {
+  background: var(--primary-green);
+  color: white;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   STEP 4: QUICK ACTIONS
+   ============================================ */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.quick-btn:active {
+  transform: scale(0.95);
+}
+
+.quick-btn__icon {
+  font-size: 2rem;
+}
+
+.quick-btn__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   STEP 4: RULES GRID
+   ============================================ */
+.rules-section {
+  margin-bottom: var(--space-lg);
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.rule-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 4px solid var(--tile-color, var(--primary-green));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rule-tile:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.rule-tile__icon {
+  font-size: 2rem;
+  color: var(--tile-color, var(--primary-green));
+}
+
+.rule-tile__name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* ============================================
+   STEP 5: CONTACTS / SERVICES LIST
+   ============================================ */
+.contacts-section {
+  margin-bottom: var(--space-lg);
+}
+
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.contact-card:active {
+  transform: scale(0.98);
+  background: var(--glass-bg-strong);
+}
+
+.contact-card__icon {
+  font-size: 1.5rem;
+}
+
+.contact-card__info {
+  flex: 1;
+}
+
+.contact-card__name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.contact-card__detail {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.contact-card__arrow {
+  color: var(--primary-green);
+  font-weight: 600;
+}
+
+/* ============================================
+   STEP 5: MODAL (Bottom Sheet)
+   ============================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.modal__sheet {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, #FFFFFF 100%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  overflow: hidden;
+}
+
+.modal--visible .modal__sheet {
+  transform: translateY(0);
+}
+
+.modal__handle {
+  width: 40px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  margin: var(--space-sm) auto var(--space-md);
+}
+
+.modal__content {
+  padding: 0 var(--space-lg) var(--space-xl);
+  max-height: calc(85vh - 40px);
+  overflow-y: auto;
+}
+
+.modal__content h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.modal__content h2 span {
+  font-size: 1.5rem;
+}
+
+.modal__section {
+  margin-bottom: var(--space-lg);
+}
+
+.modal__section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.modal__section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.modal__section li {
+  padding-left: var(--space-lg);
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.modal__section--yes li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary-green);
+  font-weight: 700;
+}
+
+.modal__section--no li::before {
+  content: '✗';
+  position: absolute;
+  left: 0;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+/* Modal Actions */
+.modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.modal-btn:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+.modal-btn--call {
+  background: var(--primary-green);
+  color: white;
+}
+
+.modal-btn--maps {
+  background: var(--secondary-blue);
+  color: white;
+}
+
+.modal-btn--web {
+  background: var(--text-secondary);
+  color: white;
+}
+
+/* ============================================
+   STEP 5: CALENDAR GRID
+   ============================================ */
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.calendar-day {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--day-color, var(--primary-green));
+}
+
+.calendar-day--rest {
+  opacity: 0.6;
+  border-left-color: var(--text-secondary);
+}
+
+.calendar-day__name {
+  font-weight: 700;
+  min-width: 90px;
+  color: var(--text-primary);
+}
+
+.calendar-day__icon {
+  font-size: 1.5rem;
+}
+
+.calendar-day__waste {
+  flex: 1;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.calendar-day__waste span {
+  font-weight: 600;
+}
+
+/* ============================================
+   STEP 5: FOOTER
+   ============================================ */
+.footer {
+  text-align: center;
+  padding: var(--space-xl) 0 var(--space-md);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   FINE STEP 5 - CSS COMPLETATO!
+   ============================================ */

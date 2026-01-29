@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#E0F7FA">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <title>Boscotrecase Eco | Raccolta Differenziata</title>
+    <meta name="description" content="Guida alla raccolta differenziata per i cittadini di Boscotrecase">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__title"><i class="ri-leaf-line"></i> Boscotrecase Eco</h1>
+            <p class="header__subtitle">Raccolta Differenziata</p>
+            <div class="header__weather" id="weather">
+                <span>☀️</span>
+                <span>--°</span>
+            </div>
+        </header>
+
+        <!-- Today Widget -->
+        <section class="widget">
+            <h2 class="widget__title"><i class="ri-calendar-line"></i> Oggi</h2>
+            <div class="today-card glass">
+                <p class="today-card__date" id="today-date">Caricamento...</p>
+                <div class="today-card__content" id="today-content">
+                    <!-- Filled by JS -->
+                </div>
+                <p class="today-card__quote" id="today-quote"></p>
+            </div>
+        </section>
+
+        <!-- Search Widget -->
+        <section class="search-widget">
+            <div class="search-field glass">
+                <span class="search-field__icon"><i class="ri-search-line"></i></span>
+                <input type="text" class="search-field__input" id="search-input" placeholder="Dove butto...?"
+                    autocomplete="off">
+            </div>
+            <div class="search-results glass" id="search-results"></div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <button class="quick-btn glass" id="btn-calendar">
+                <span class="quick-btn__icon"><i class="ri-calendar-line"></i></span>
+                <span class="quick-btn__label">Calendario</span>
+            </button>
+            <button class="quick-btn glass" id="btn-ingombranti">
+                <span class="quick-btn__icon"><i class="ri-archive-drawer-line"></i></span>
+                <span class="quick-btn__label">Ingombranti</span>
+            </button>
+            <button class="quick-btn glass" id="btn-isola">
+                <span class="quick-btn__icon"><i class="ri-recycle-line"></i></span>
+                <span class="quick-btn__label">Isola Eco</span>
+            </button>
+        </section>
+
+        <!-- Rules Section -->
+        <section class="rules-section">
+            <h2 class="widget__title"><i class="ri-recycle-line"></i> Regole Conferimento</h2>
+            <div class="rules-grid" id="rules-grid">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="contacts-section">
+            <h2 class="widget__title"><i class="ri-phone-line"></i> Servizi e Contatti</h2>
+            <div class="contacts-list" id="contacts-list">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Comune di Boscotrecase <i class="ri-mountain-line"></i></p>
+            <p>Dati aggiornati al 2025</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__sheet">
+            <div class="modal__handle"></div>
+            <div class="modal__content" id="modal-content">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
